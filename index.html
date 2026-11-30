@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ============ 1. STYLE ============ */
+
 :root{
   --void:#030303; --bone:#e8e4dc; --dim:#85817a; --gold:#d6bf84;
   --serif:"Cormorant Garamond",Georgia,serif; --sans:Inter,system-ui,-apple-system,sans-serif;
@@ -18,13 +18,13 @@ html{color-scheme:dark;scroll-behavior:smooth}
 body{margin:0;background:var(--void);color:var(--bone);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 :focus-visible{outline:1px solid var(--gold);outline-offset:6px}
 
-/* background: gif -> veil -> grain, all behind content */
+
 #bg{position:fixed;inset:-8%;z-index:-3;background:center/cover no-repeat;filter:grayscale(1) contrast(1.2) brightness(.3) blur(1.5px);will-change:transform}
 .veil{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 30%,transparent,rgba(3,3,3,.75) 80%),linear-gradient(rgba(3,3,3,.4),rgba(3,3,3,.9))}
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.13;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* hero */
+
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10vh 24px}
 .pfp-wrap{position:relative;width:120px;height:120px;margin-bottom:40px}
 .pfp{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:20% 50%;filter:grayscale(1) contrast(1.15);
@@ -37,16 +37,16 @@ h1{font:italic 300 clamp(4.5rem,17vw,11rem)/.95 var(--serif);letter-spacing:-.02
 .tagline{margin:26px 0 0;color:var(--dim);font-size:.95rem;letter-spacing:.04em}
 .line{width:1px;height:70px;margin-top:9vh;background:linear-gradient(var(--gold),transparent);opacity:.7}
 
-/* sections: no boxes, just space and hairlines */
+
 section{max-width:520px;margin:0 auto;padding:14vh 24px;text-align:center}
 .rule{width:44px;height:1px;background:var(--gold);margin:0 auto 38px;opacity:.7}
 
-/* about */
+
 h2{font:italic 500 2.2rem/1.15 var(--serif);margin:0 0 22px}
 .about p{margin:0 0 1.1em;color:var(--dim);line-height:1.8}
 .about p:last-child{margin-bottom:0}
 
-/* presence */
+
 .av{position:relative;display:inline-block;width:56px;height:56px;margin-bottom:18px}
 .av img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:grayscale(1)}
 .dot{position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:#747f8d;border:3px solid var(--void)}
@@ -58,7 +58,7 @@ h2{font:italic 500 2.2rem/1.15 var(--serif);margin:0 0 22px}
 .act .kind{color:var(--gold);font-size:.85rem}
 .act b{display:block;color:var(--bone);font-weight:500;font-size:1rem}
 
-/* player */
+
 #play{width:64px;height:64px;border-radius:50%;border:1px solid rgba(214,191,132,.5);background:none;color:var(--gold);cursor:pointer;display:inline-grid;place-items:center;transition:background .4s,box-shadow .4s}
 #play:hover{background:rgba(214,191,132,.1);box-shadow:0 0 30px rgba(214,191,132,.25)}
 .ttl{font:italic 500 1.7rem/1.2 var(--serif);margin:22px 0 2px}
@@ -69,13 +69,13 @@ h2{font:italic 500 2.2rem/1.15 var(--serif);margin:0 0 22px}
 #seek::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:var(--gold);border:0}
 .time{font-size:.8rem;color:var(--dim);font-variant-numeric:tabular-nums;min-width:4ch}
 
-/* image bands: faded into the dark, drifting slowly */
+/
 .band{position:relative;height:62vh;overflow:hidden;
   -webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent)}
 .band img{position:absolute;left:0;top:-15%;width:100%;height:130%;object-fit:cover;filter:grayscale(1) contrast(1.1);opacity:.55;will-change:transform}
 .mark{padding:0 0 12vh;text-align:center;color:var(--dim);font:italic 300 1.3rem var(--serif)}
 
-/* scroll reveal */
+
 .reveal{opacity:0;transform:translateY(24px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
@@ -87,7 +87,7 @@ h2{font:italic 500 2.2rem/1.15 var(--serif);margin:0 0 22px}
 </head>
 <body>
 
-<!-- ============ 2. HTML ============ -->
+
 <div id="bg" aria-hidden="true"></div><div class="veil"></div><div class="grain"></div>
 
 <header class="hero">
@@ -127,50 +127,37 @@ h2{font:italic 500 2.2rem/1.15 var(--serif);margin:0 0 22px}
 <div class="band reveal" aria-hidden="true"><img id="imgB" alt="" data-shift></div>
 <p class="mark reveal" id="mark"></p>
 
-<!-- ============ 3. JS ============ -->
+
 <script>
-/* ==========================================================
-   EDIT ME: all content lives in this one object.
-   ========================================================== */
+
 const CONFIG = {
   name: "Skye",
-  tagline: "Quiet things, kept in the dark.",
-  mark: "Fallen, still flying.",
+  tagline: "Larp",
+  mark: "I think about you still",
 
-  // About section: placeholder text. Each string in the array becomes its own paragraph.
+  
   aboutTitle: "About me",
   about: [
-    "This is placeholder text for your about section. Replace it with whatever you want to say.",
-    "Add as many paragraphs as you like, or delete this one to keep it short."
+    "Hey. I'm Skye. Stick around for a while, will ya?",
+    "I make stuff for games, and also play games"
   ],
 
-  // Media (relative paths: keep the assets/ folder next to this file, or use full URLs)
   pfp: "assets/wing.jpg",
-  background: "assets/bg.gif",            // animated background
-  backgroundStatic: "assets/hands.jpg",   // used instead when the visitor prefers reduced motion
+  background: "assets/bg.gif",           
+  backgroundStatic: "assets/hands.jpg",  
   imageA: "assets/hands.jpg",
   imageB: "assets/wing.jpg",
   track: { src: "assets/key.mp3", title: "Key", artist: "C418" },
 
-  /* ---- Discord presence ----
-     Placeholder data is shown until you set userId.
-     To show your REAL status and Rich Presence:
-       1. Join the Lanyard server (https://discord.gg/lanyard) so its bot can see you.
-       2. Put your numeric Discord user ID in userId below
-          (Discord > Settings > Advanced > Developer Mode, then right-click yourself > Copy User ID).
-       3. Done. The page polls https://api.lanyard.rest/v1/users/<id> every 30s and fills in
-          avatar, username, online/idle/dnd status and the current activity (Spotify included).
-     Docs: https://github.com/Phineas/lanyard  */
   discord: {
-    userId: "",                                  // <- your Discord ID goes here
+    userId: "1272210152564592651",                                 
     username: "skye",
     avatar: "assets/wing.jpg",
-    status: "dnd",                               // online | idle | dnd | offline
-    activity: { kind: "Playing", name: "Minecraft", detail: "", state: "", image: "" }
+    status: "idle",                               
+    activity: { kind: "Listening to", name: "Rain", detail: "It's cold", state: "", image: "" }
   }
 };
 
-/* ==================== Rendering (no need to edit below) ==================== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -184,7 +171,7 @@ $("aboutText").innerHTML = CONFIG.about.map(p => `<p>${esc(p)}</p>`).join("");
 $("pfp").src = CONFIG.pfp; $("imgA").src = CONFIG.imageA; $("imgB").src = CONFIG.imageB;
 $("bg").style.backgroundImage = `url("${reduced ? CONFIG.backgroundStatic : CONFIG.background}")`;
 
-// Discord presence
+
 const STATUS = { online: "Online", idle: "Idle", dnd: "Do Not Disturb", offline: "Offline" };
 function renderDiscord(d) {
   $("dAv").src = d.avatar; $("dUser").textContent = d.username;
@@ -233,7 +220,7 @@ audio.ontimeupdate = () => {
 audio.onloadedmetadata = () => $("tTime").textContent = fmt(audio.duration);
 seek.oninput = () => { if (audio.duration) audio.currentTime = seek.value / 100 * audio.duration; };
 
-// Scroll reveal
+
 const reveals = document.querySelectorAll(".reveal");
 if (reduced || !("IntersectionObserver" in window)) {
   reveals.forEach(el => el.classList.add("in"));
@@ -244,7 +231,7 @@ if (reduced || !("IntersectionObserver" in window)) {
   reveals.forEach(el => io.observe(el));
 }
 
-// Parallax: background, hero and image bands respond to scroll and mouse
+
 if (!reduced) {
   const bg = $("bg"), layers = [...document.querySelectorAll("[data-depth]")], shifts = [...document.querySelectorAll("[data-shift]")];
   let mx = 0, my = 0, ticking = false;
